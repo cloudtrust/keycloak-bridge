@@ -31,12 +31,12 @@ github.com/cloudtrust/httpclient
 ## explicit; go 1.27.1
 github.com/cloudtrust/kafka-client
 github.com/cloudtrust/kafka-client/misc
-# github.com/cloudtrust/keycloak-client/v2 v2.21.0
+# github.com/cloudtrust/keycloak-client/v2 v2.22.0
 ## explicit; go 1.27.1
 github.com/cloudtrust/keycloak-client/v2
 github.com/cloudtrust/keycloak-client/v2/api
 github.com/cloudtrust/keycloak-client/v2/toolbox
-# github.com/coreos/go-oidc/v3 v3.21.0
+# github.com/coreos/go-oidc/v3 v3.22.0
 ## explicit; go 1.25.0
 github.com/coreos/go-oidc/v3/oidc
 # github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc
@@ -49,7 +49,7 @@ github.com/eapache/go-resiliency/breaker
 ## explicit; go 1.23
 github.com/fsnotify/fsnotify
 github.com/fsnotify/fsnotify/internal
-# github.com/go-jose/go-jose/v4 v4.1.6
+# github.com/go-jose/go-jose/v4 v4.1.8
 ## explicit; go 1.24.0
 github.com/go-jose/go-jose/v4
 github.com/go-jose/go-jose/v4/cipher
@@ -74,7 +74,7 @@ github.com/go-sql-driver/mysql
 ## explicit; go 1.18
 github.com/go-viper/mapstructure/v2
 github.com/go-viper/mapstructure/v2/internal/errors
-# github.com/golang-jwt/jwt/v5 v5.3.1
+# github.com/golang-jwt/jwt/v5 v5.4.0
 ## explicit; go 1.21
 github.com/golang-jwt/jwt/v5
 # github.com/golang/mock v1.6.0
