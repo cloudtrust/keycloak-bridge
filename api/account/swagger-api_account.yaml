@@ -450,6 +450,13 @@ components:
           type: string
         bo_external_idp_management_enabled:
           type: boolean
+        accreditation_renewal_window_days:
+          type: integer
+        authenticator_validity:
+          type: string
+          description: Validity duration of an authenticator (e.g. 3y, 18m, 1y6m). Allowed units are y, m, w and d.
+        authenticator_renewal_window_days:
+          type: integer
     LinkedAccount:
       type: object
       properties:
