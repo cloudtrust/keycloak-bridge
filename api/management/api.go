@@ -323,7 +323,7 @@ type RealmAdminConfiguration struct {
 	ConsentRequiredCorporate                       *bool           `json:"consent_required_corporate"`
 	ConsentRequiredCorporateAuxiliary              *bool           `json:"consent_required_corporate_auxiliary"`
 	AccreditationRenewalWindowDays                 *int            `json:"accreditation_renewal_window_days"`
-	AuthenticatorExpirationYears                   *int            `json:"authenticator_expiration_years"`
+	AuthenticatorValidity                          *string         `json:"authenticator_validity"`
 	AuthenticatorRenewalWindowDays                 *int            `json:"authenticator_renewal_window_days"`
 	VideoIdentificationVoucherEnabled              *bool           `json:"video_identification_voucher_enabled"`
 	VideoIdentificationAccountingEnabled           *bool           `json:"video_identification_accounting_enabled"`
@@ -917,7 +917,7 @@ func ConvertRealmAdminConfigurationFromDBStruct(conf configuration.RealmAdminCon
 		ConsentRequiredCorporate:                       defaultBool(conf.ConsentRequiredCorporate, false),
 		ConsentRequiredCorporateAuxiliary:              defaultBool(conf.ConsentRequiredCorporateAuxiliary, false),
 		AccreditationRenewalWindowDays:                 conf.AccreditationRenewalWindowDays,
-		AuthenticatorExpirationYears:                   conf.AuthenticatorExpirationYears,
+		AuthenticatorValidity:                          conf.AuthenticatorValidity,
 		AuthenticatorRenewalWindowDays:                 conf.AuthenticatorRenewalWindowDays,
 		VideoIdentificationVoucherEnabled:              defaultBool(conf.VideoIdentificationVoucherEnabled, false),
 		VideoIdentificationAccountingEnabled:           defaultBool(conf.VideoIdentificationAccountingEnabled, false),
@@ -958,7 +958,7 @@ func (rac RealmAdminConfiguration) ConvertToDBStruct() configuration.RealmAdminC
 		ConsentRequiredCorporate:                       rac.ConsentRequiredCorporate,
 		ConsentRequiredCorporateAuxiliary:              rac.ConsentRequiredCorporateAuxiliary,
 		AccreditationRenewalWindowDays:                 rac.AccreditationRenewalWindowDays,
-		AuthenticatorExpirationYears:                   rac.AuthenticatorExpirationYears,
+		AuthenticatorValidity:                          rac.AuthenticatorValidity,
 		AuthenticatorRenewalWindowDays:                 rac.AuthenticatorRenewalWindowDays,
 		VideoIdentificationVoucherEnabled:              rac.VideoIdentificationVoucherEnabled,
 		VideoIdentificationAccountingEnabled:           rac.VideoIdentificationAccountingEnabled,
@@ -1275,6 +1275,7 @@ func (rac RealmAdminConfiguration) Validate() error {
 		ValidateParameterRegExp("registertheme", rac.RegisterTheme, constants.RegExpTheme, false).
 		ValidateParameterRegExp("signertheme", rac.SignerTheme, constants.RegExpTheme, false).
 		ValidateParameterIn("registermode", rac.RegisterMode, allowedRegisterMode, false).
+		ValidateParameterLargeDuration("authenticator_validity", rac.AuthenticatorValidity, false).
 		Status()
 }
 

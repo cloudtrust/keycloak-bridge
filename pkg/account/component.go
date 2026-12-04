@@ -577,7 +577,7 @@ func (c *component) GetConfiguration(ctx context.Context, realmIDOverride string
 		IdentificationURL:                        identificationURL,
 		BOExternalIDPManagementEnabled:           adminConfig.BOExternalIDPManagementEnabled,
 		AccreditationRenewalWindowDays:           adminConfig.AccreditationRenewalWindowDays,
-		AuthenticatorExpirationYears:             adminConfig.AuthenticatorExpirationYears,
+		AuthenticatorValidity:                    adminConfig.AuthenticatorValidity,
 		AuthenticatorRenewalWindowDays:           adminConfig.AuthenticatorRenewalWindowDays,
 	}
 
