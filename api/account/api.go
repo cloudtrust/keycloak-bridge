@@ -160,7 +160,7 @@ type Configuration struct {
 	IdentificationURL                        *string         `json:"identification_url"`
 	BOExternalIDPManagementEnabled           *bool           `json:"bo_external_idp_management_enabled"`
 	AccreditationRenewalWindowDays           *int            `json:"accreditation_renewal_window_days"`
-	AuthenticatorExpirationYears             *int            `json:"authenticator_expiration_years"`
+	AuthenticatorValidity                    *string         `json:"authenticator_validity"`
 	AuthenticatorRenewalWindowDays           *int            `json:"authenticator_renewal_window_days"`
 }
 

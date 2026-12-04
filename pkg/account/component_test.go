@@ -1027,7 +1027,7 @@ func TestGetConfiguration(t *testing.T) {
 		AuxiliaryVideoIdentificationAllowedRoles: []string{"auxiliary-role"},
 		AutoIdentificationAllowedRoles:           []string{"auto-role"},
 		AccreditationRenewalWindowDays:           new(30),
-		AuthenticatorExpirationYears:             new(3),
+		AuthenticatorValidity:                    new("3y"),
 		AuthenticatorRenewalWindowDays:           new(60),
 	}
 	var supportedLocales = []string{"fr", "en", "es"}
@@ -1071,7 +1071,7 @@ func TestGetConfiguration(t *testing.T) {
 		assert.Equal(t, adminConfig.AuxiliaryVideoIdentificationAllowedRoles, resConfig.AuxiliaryVideoIdentificationAllowedRoles)
 		assert.Equal(t, adminConfig.AutoIdentificationAllowedRoles, resConfig.AutoIdentificationAllowedRoles)
 		assert.Equal(t, *adminConfig.AccreditationRenewalWindowDays, *resConfig.AccreditationRenewalWindowDays)
-		assert.Equal(t, *adminConfig.AuthenticatorExpirationYears, *resConfig.AuthenticatorExpirationYears)
+		assert.Equal(t, *adminConfig.AuthenticatorValidity, *resConfig.AuthenticatorValidity)
 		assert.Equal(t, *adminConfig.AuthenticatorRenewalWindowDays, *resConfig.AuthenticatorRenewalWindowDays)
 	})
 
@@ -1131,7 +1131,7 @@ func TestGetConfiguration(t *testing.T) {
 		assert.Equal(t, adminConfig.AutoIdentificationAllowedRoles, resConfig.AutoIdentificationAllowedRoles)
 		assert.Equal(t, "url2", *resConfig.IdentificationURL)
 		assert.Equal(t, *adminConfig.AccreditationRenewalWindowDays, *resConfig.AccreditationRenewalWindowDays)
-		assert.Equal(t, *adminConfig.AuthenticatorExpirationYears, *resConfig.AuthenticatorExpirationYears)
+		assert.Equal(t, *adminConfig.AuthenticatorValidity, *resConfig.AuthenticatorValidity)
 		assert.Equal(t, *adminConfig.AuthenticatorRenewalWindowDays, *resConfig.AuthenticatorRenewalWindowDays)
 	})
 

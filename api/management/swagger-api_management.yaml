@@ -2627,8 +2627,9 @@ components:
           type: boolean
         accreditation_renewal_window_days:
           type: integer
-        authenticator_expiration_years:
-          type: integer
+        authenticator_validity:
+          type: string
+          description: Validity duration of an authenticator (e.g. 3y, 18m, 1y6m). Allowed units are y, m, w and d.
         authenticator_renewal_window_days:
           type: integer
         bo_theme:
