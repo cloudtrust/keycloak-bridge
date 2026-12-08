@@ -577,6 +577,9 @@ func (c *component) GetConfiguration(ctx context.Context, realmIDOverride string
 		AllowInitialPasswordDefinition:           config.APISelfInitialPasswordDefinitionAllowed,
 		IdentificationURL:                        identificationURL,
 		BOExternalIDPManagementEnabled:           adminConfig.BOExternalIDPManagementEnabled,
+		AccreditationRenewalWindowDays:           adminConfig.AccreditationRenewalWindowDays,
+		AuthenticatorValidity:                    adminConfig.AuthenticatorValidity,
+		AuthenticatorRenewalWindowDays:           adminConfig.AuthenticatorRenewalWindowDays,
 	}
 
 	isValid, err := c.isValidOverride(ctx, currentRealm, realmIDOverride)
