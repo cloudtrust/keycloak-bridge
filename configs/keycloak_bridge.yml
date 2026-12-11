@@ -32,6 +32,7 @@ cors-allowed-origins:
   - "http://localhost:4700" # signer
   - "http://localhost:4800" # support
   - "http://localhost:4402" # specific-hin
+  - "http://localhost:4401" # specific-dep
 cors-allowed-methods:
   - "GET"
   - "POST"

@@ -2,6 +2,7 @@ package account
 
 import (
 	"context"
+	"database/sql"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -1585,11 +1586,27 @@ func TestGetCanIdentify(t *testing.T) {
 	})
 	userWrongAccreditationStr := []string{string(wrongAccred)}
 
-	t.Run("GetContextKeysForCustomerRealm fails", func(t *testing.T) {
-		mocks.configurationDBModule.EXPECT().GetContextKeysForCustomerRealm(ctx, realmName).Return([]configuration.RealmContextKey{}, anyError)
+	t.Run("GetContextKeyForIdentitiesRealm fails", func(t *testing.T) {
+		mocks.configurationDBModule.EXPECT().GetContextKeyForIdentitiesRealm(ctx, contextKeyID, realmName).Return(configuration.RealmContextKey{}, anyError)
 
 		_, err := accountComponent.GetCanIdentify(ctx, &contextKeyID)
 		assert.Error(t, err)
+	})
+
+	t.Run("Success - context key not found in identities realm, default accreditation type is used", func(t *testing.T) {
+		mocks.configurationDBModule.EXPECT().GetContextKeyForIdentitiesRealm(ctx, contextKeyID, realmName).Return(configuration.RealmContextKey{}, sql.ErrNoRows)
+		mocks.keycloakAccountClient.EXPECT().GetAccount(accessToken, realmName).Return(kc.UserRepresentation{
+			Attributes: &kc.Attributes{
+				constants.AttrbAccreditations: userAccreditationsStr,
+			},
+		}, nil)
+		mocks.configurationDBModule.EXPECT().GetAdminConfiguration(ctx, realmName).Return(configuration.RealmAdminConfiguration{
+			AccreditationRenewalWindowDays: new(30),
+		}, nil)
+
+		canIdentify, err := accountComponent.GetCanIdentify(ctx, &contextKeyID)
+		assert.NoError(t, err)
+		assert.True(t, canIdentify)
 	})
 
 	t.Run("GetAccount fails", func(t *testing.T) {
@@ -1628,7 +1645,7 @@ func TestGetCanIdentify(t *testing.T) {
 	})
 
 	t.Run("Invalid accreditation expiration format", func(t *testing.T) {
-		mocks.configurationDBModule.EXPECT().GetContextKeysForCustomerRealm(ctx, realmName).Return(getContextKeys(contextKeyID, "ADVANCED"), nil)
+		mocks.configurationDBModule.EXPECT().GetContextKeyForIdentitiesRealm(ctx, contextKeyID, realmName).Return(getContextKeys(contextKeyID, "ADVANCED")[0], nil)
 		mocks.keycloakAccountClient.EXPECT().GetAccount(accessToken, realmName).Return(kc.UserRepresentation{
 			Attributes: &kc.Attributes{
 				constants.AttrbAccreditations: userWrongAccreditationStr,
@@ -1658,7 +1675,7 @@ func TestGetCanIdentify(t *testing.T) {
 	})
 
 	t.Run("Success - user has a soon expiring accreditation", func(t *testing.T) {
-		mocks.configurationDBModule.EXPECT().GetContextKeysForCustomerRealm(ctx, realmName).Return(getContextKeys(contextKeyID, "BASIC"), nil)
+		mocks.configurationDBModule.EXPECT().GetContextKeyForIdentitiesRealm(ctx, contextKeyID, realmName).Return(getContextKeys(contextKeyID, "BASIC")[0], nil)
 		mocks.keycloakAccountClient.EXPECT().GetAccount(accessToken, realmName).Return(kc.UserRepresentation{
 			Attributes: &kc.Attributes{
 				constants.AttrbAccreditations: userAccreditationsStr,
@@ -1674,7 +1691,7 @@ func TestGetCanIdentify(t *testing.T) {
 	})
 
 	t.Run("Success - user is already accredited", func(t *testing.T) {
-		mocks.configurationDBModule.EXPECT().GetContextKeysForCustomerRealm(ctx, realmName).Return(getContextKeys(contextKeyID, "ADVANCED"), nil)
+		mocks.configurationDBModule.EXPECT().GetContextKeyForIdentitiesRealm(ctx, contextKeyID, realmName).Return(getContextKeys(contextKeyID, "ADVANCED")[0], nil)
 		mocks.keycloakAccountClient.EXPECT().GetAccount(accessToken, realmName).Return(kc.UserRepresentation{
 			Attributes: &kc.Attributes{
 				constants.AttrbAccreditations: userAccreditationsStr,
