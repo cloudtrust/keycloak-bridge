@@ -3,7 +3,7 @@ module github.com/cloudtrust/keycloak-bridge
 go 1.27.1
 
 require (
-	github.com/cloudtrust/common-service/v2 v2.24.1
+	github.com/cloudtrust/common-service/v2 v2.24.2-0.20261211092220-0dd02b3dbd1b
 	github.com/cloudtrust/httpclient v1.7.0
 	github.com/cloudtrust/kafka-client v1.12.1
 	github.com/cloudtrust/keycloak-client/v2 v2.22.0
@@ -42,7 +42,7 @@ require (
 	github.com/jcmturner/gokrb5/v8 v8.4.4 // indirect
 	github.com/jcmturner/rpc/v2 v2.0.3 // indirect
 	github.com/klauspost/compress v1.20.4 // indirect
-	github.com/nyaruka/phonenumbers/v2 v2.1.0 // indirect
+	github.com/nyaruka/phonenumbers/v2 v2.1.1 // indirect
 	github.com/pelletier/go-toml/v2 v2.4.3 // indirect
 	github.com/pierrec/lz4/v4 v4.1.33 // indirect
 	github.com/rcrowley/go-metrics v0.0.0-20250401214520-65e299d6c5c9 // indirect
