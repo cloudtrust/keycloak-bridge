@@ -249,6 +249,21 @@ func (mr *ConfigurationDBModuleMockRecorder) GetConfigurations(arg0, arg1 any) *
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetConfigurations", reflect.TypeOf((*ConfigurationDBModule)(nil).GetConfigurations), arg0, arg1)
 }
 
+// GetContextKeyForIdentitiesRealm mocks base method.
+func (m *ConfigurationDBModule) GetContextKeyForIdentitiesRealm(ctx context.Context, ctxKeyID, identitiesRealm string) (configuration.RealmContextKey, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetContextKeyForIdentitiesRealm", ctx, ctxKeyID, identitiesRealm)
+	ret0, _ := ret[0].(configuration.RealmContextKey)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetContextKeyForIdentitiesRealm indicates an expected call of GetContextKeyForIdentitiesRealm.
+func (mr *ConfigurationDBModuleMockRecorder) GetContextKeyForIdentitiesRealm(ctx, ctxKeyID, identitiesRealm any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetContextKeyForIdentitiesRealm", reflect.TypeOf((*ConfigurationDBModule)(nil).GetContextKeyForIdentitiesRealm), ctx, ctxKeyID, identitiesRealm)
+}
+
 // GetContextKeysForCustomerRealm mocks base method.
 func (m *ConfigurationDBModule) GetContextKeysForCustomerRealm(ctx context.Context, customerRealm string) ([]configuration.RealmContextKey, error) {
 	m.ctrl.T.Helper()

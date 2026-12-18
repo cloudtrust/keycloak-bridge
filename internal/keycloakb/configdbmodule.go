@@ -129,6 +129,7 @@ type ConfigurationDBModule interface {
 	InsertBackOfficeConfiguration(context.Context, string, string, string, string, []string) error
 	GetAllContextKeyID(ctx context.Context) ([]string, error)
 	GetContextKeysForCustomerRealm(ctx context.Context, customerRealm string) ([]configuration.RealmContextKey, error)
+	GetContextKeyForIdentitiesRealm(ctx context.Context, ctxKeyID string, identitiesRealm string) (configuration.RealmContextKey, error)
 	GetDefaultContextKeyConfiguration(ctx context.Context, customerRealm string) (configuration.RealmContextKey, error)
 	DeleteContextKeyConfiguration(ctx context.Context, tx sqltypes.Transaction, customerRealm string, ID string) error
 	StoreContextKeyConfiguration(ctx context.Context, tx sqltypes.Transaction, contextKeys configuration.RealmContextKey) error
@@ -298,6 +299,11 @@ func (c *configurationDBModule) GetAllContextKeyID(ctx context.Context) ([]strin
 // GetContextKeysForCustomerRealm gets all the context keys configuration for a given customer realm
 func (c *configurationDBModule) GetContextKeysForCustomerRealm(ctx context.Context, customerRealm string) ([]configuration.RealmContextKey, error) {
 	return c.ConfigurationReaderDBModule.GetContextKeysForCustomerRealm(ctx, customerRealm)
+}
+
+// GetContextKeyForIdentitiesRealm gets a context key configuration from its identifier and its identities realm
+func (c *configurationDBModule) GetContextKeyForIdentitiesRealm(ctx context.Context, ctxKeyID string, identitiesRealm string) (configuration.RealmContextKey, error) {
+	return c.ConfigurationReaderDBModule.GetContextKeyForIdentitiesRealm(ctx, ctxKeyID, identitiesRealm)
 }
 
 // GetDefaultContextKeyConfiguration gets the default context key configuration for a given customer realm
