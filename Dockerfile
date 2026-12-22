@@ -1,4 +1,4 @@
-FROM r-docker-registry-access-redhat-com.artifactory.svc.elca.ch/ubi8-minimal:8.10-1797496006@sha256:5034109dae7dc4e823d73f62de5ee8ee93642c8c5285a93a107e4338d52571ff AS build-env
+FROM r-docker-registry-access-redhat-com.artifactory.svc.elca.ch/ubi8-minimal:8.10-1797892391@sha256:651089caac3d99f9ee271c8b5ca0e882c7559f62befa0c492a4fba2416d5b55d AS build-env
 
 LABEL name="ephemeral/ct-keycloak-bridge" releaseName="ct-keycloak-bridge" repository="prj-cloudtrust-docker" releaseRepository="prj-cloudtrust-docker"
 
