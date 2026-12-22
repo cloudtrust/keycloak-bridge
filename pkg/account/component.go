@@ -2,6 +2,8 @@ package account
 
 import (
 	"context"
+	"database/sql"
+	"errors"
 	"net/http"
 	"strings"
 	"time"
@@ -740,22 +742,15 @@ func (c *component) GetCanIdentify(ctx context.Context, contextKey *string) (boo
 
 	accreditationType := c.defaultAccreditationRequested
 	if contextKey != nil {
-		confs, err := c.configDBModule.GetContextKeysForCustomerRealm(ctx, currentRealm)
-		if err != nil {
-			c.logger.Warn(ctx, "msg", "Can't get default context key keys for realm", "err", err.Error(), "realm", currentRealm)
+		conf, err := c.configDBModule.GetContextKeyForIdentitiesRealm(ctx, *contextKey, currentRealm)
+		if err != nil && !errors.Is(err, sql.ErrNoRows) {
+			c.logger.Warn(ctx, "msg", "Can't get context key configuration", "err", err.Error(), "contextKey", *contextKey, "realm", currentRealm)
 			return false, err
 		}
 
-		contextKeyFound := false
-		for _, conf := range confs {
-			if conf.ID == *contextKey && conf.Config.AutoVoucher != nil && conf.Config.AutoVoucher.AccreditationRequested != nil {
-				accreditationType = *conf.Config.AutoVoucher.AccreditationRequested
-				contextKeyFound = true
-				break
-			}
-		}
-
-		if !contextKeyFound {
+		if err == nil && conf.Config.AutoVoucher != nil && conf.Config.AutoVoucher.AccreditationRequested != nil {
+			accreditationType = *conf.Config.AutoVoucher.AccreditationRequested
+		} else {
 			c.logger.Warn(ctx, "msg", "Context key not found in configuration, using default accreditation type", "contextKey", *contextKey, "realm", currentRealm)
 		}
 	}
