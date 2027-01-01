@@ -13,7 +13,7 @@ require (
 	github.com/golang/mock v1.6.0
 	github.com/gorilla/mux v1.8.1
 	github.com/pkg/errors v0.9.1
-	github.com/rs/cors v1.11.1
+	github.com/rs/cors v1.12.0
 	github.com/spf13/cast v1.11.0
 	github.com/spf13/pflag v1.1.0
 	github.com/spf13/viper v1.21.0
